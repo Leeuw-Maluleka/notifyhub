@@ -1,5 +1,5 @@
 {
-  "app-id": "org.example.NotifyHub",
+  "app-id": "za.co.lmconsulting.NotifyHub",
   "runtime": "org.gnome.Platform",
   "runtime-version": "47",
   "sdk": "org.gnome.Sdk",
@@ -18,7 +18,11 @@
       "name": "notifyhub",
       "buildsystem": "meson",
       "sources": [
-        { "type": "dir", "path": "." }
+        {
+          "type": "git",
+          "url": "https://github.com/Leeuw-Maluleka/notifyhub.git",
+          "tag": "v0.1.1"
+        }
       ],
       "post-install": [
         "glib-compile-schemas /app/share/glib-2.0/schemas"

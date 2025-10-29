@@ -3,7 +3,7 @@ project('notifyhub', 'c', version: '0.1.0', meson_version: '>= 0.62')
 gnome = import('gnome')
 python = import('python').find_installation('python3')
 
-app_id = 'org.example.NotifyHub'
+app_id = 'za.co.lmconsulting.NotifyHub'
 
 # Install Python entry point as a command `notifyhub`
 install_data(

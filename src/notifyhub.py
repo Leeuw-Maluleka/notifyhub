@@ -25,7 +25,7 @@ except Exception:  # pragma: no cover
     psutil = None
 
 
-APP_ID = 'org.example.NotifyHub'
+APP_ID = 'za.co.lmconsulting.NotifyHub'
 
 
 def within_new_badge_window(reference_iso: str = '2025-10-10', days: int = 60) -> bool:

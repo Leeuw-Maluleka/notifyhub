@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>org.example.NotifyHub</id>
+  <id>za.co.lmconsulting.NotifyHub</id>
   <name>NotifyHub</name>
   <summary>Review notifications and manage background processes</summary>
   <metadata_license>CC0-1.0</metadata_license>

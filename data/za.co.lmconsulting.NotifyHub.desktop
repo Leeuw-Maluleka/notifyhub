@@ -2,7 +2,7 @@
 Name=NotifyHub
 Comment=Manage system notifications and background processes
 Exec=notifyhub
-Icon=org.example.NotifyHub
+Icon=za.co.lmconsulting.NotifyHub
 Terminal=false
 Type=Application
 Categories=Utility;GTK;

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.example.NotifyHub" path="/org/example/NotifyHub/">
+  <schema id="za.co.lmconsulting.NotifyHub" path="/za/co/lmconsulting/NotifyHub/">
     <key name="rules-json" type="s">
       <default>''</default>
       <summary>Serialized JSON rules</summary>
