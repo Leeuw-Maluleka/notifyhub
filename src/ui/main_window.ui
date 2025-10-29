@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NotifyHub main window UI (GTK4 + libadwaita) -->
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="adw" version="1.0"/>
+
+  <object class="Adw.ToolbarView" id="root">
+        <child type="top">
+          <object class="Adw.HeaderBar">
+            <property name="title-widget">
+              <object class="Gtk.Box">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">6</property>
+                <child>
+                  <object class="Gtk.Label">
+                    <property name="label">NotifyHub</property>
+                    <property name="xalign">0</property>
+                    <style>
+                      <class name="title-1"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="Gtk.Label" id="new_badge_label">
+                    <property name="label">New</property>
+                    <style>
+                      <class name="badge"/>
+                      <class name="success"/>
+                    </style>
+                    <accessibility>
+                      <relation name="labelled-by">new_badge_label</relation>
+                    </accessibility>
+                  </object>
+                </child>
+              </object>
+            </property>
+            <property name="show-end-title-buttons">true</property>
+            <child type="end">
+              <object class="Gtk.MenuButton">
+                <property name="icon-name">open-menu-symbolic</property>
+                <property name="menu-model">app_menu</property>
+                <accessibility>
+                  <property name="label">Application Menu</property>
+                </accessibility>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <child>
+          <object class="Adw.Clamp">
+            <property name="maximum-size">900</property>
+            <child>
+              <object class="Adw.TabView" id="tab_view">
+                <child>
+                  <object class="Adw.TabPage">
+                    <property name="title">Notifications</property>
+                    <property name="icon-name">mail-unread-symbolic</property>
+                    <property name="child">
+                      <object class="Gtk.Box">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">6</property>
+                        <property name="margin-top">12</property>
+                        <property name="margin-bottom">12</property>
+                        <property name="margin-start">12</property>
+                        <property name="margin-end">12</property>
+                        <child>
+                          <object class="Gtk.Box">
+                            <property name="orientation">horizontal</property>
+                            <property name="spacing">6</property>
+                            <child>
+                              <object class="Gtk.SearchEntry" id="search_entry">
+                                <property name="placeholder-text">Search notifications</property>
+                                <accessibility>
+                                  <property name="label">Search notifications</property>
+                                </accessibility>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="Gtk.DropDown" id="app_filter_dropdown">
+                                <property name="hexpand">false</property>
+                                <accessibility>
+                                  <property name="label">Filter by application</property>
+                                </accessibility>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="Gtk.ScrolledWindow">
+                            <property name="hexpand">true</property>
+                            <property name="vexpand">true</property>
+                            <child>
+                              <object class="Gtk.ListView" id="notifications_list"/>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+                <child>
+                  <object class="Adw.TabPage">
+                    <property name="title">Processes</property>
+                    <property name="icon-name">emblem-system-symbolic</property>
+                    <property name="child">
+                      <object class="Gtk.Box">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">6</property>
+                        <property name="margin-top">12</property>
+                        <property name="margin-bottom">12</property>
+                        <property name="margin-start">12</property>
+                        <property name="margin-end">12</property>
+                        <child>
+                          <object class="Gtk.Label">
+                            <property name="xalign">0</property>
+                            <property name="label">Toggle to hide background processes from the list</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="Gtk.ScrolledWindow">
+                            <property name="hexpand">true</property>
+                            <property name="vexpand">true</property>
+                            <child>
+                              <object class="Gtk.ListView" id="process_list"/>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+  </object>
+
+  <menu id="app_menu">
+    <section>
+      <item>
+        <attribute name="label">Preferences</attribute>
+        <attribute name="action">app.preferences</attribute>
+      </item>
+      <item>
+        <attribute name="label">About NotifyHub</attribute>
+        <attribute name="action">app.about</attribute>
+      </item>
+      <item>
+        <attribute name="label">Quit</attribute>
+        <attribute name="action">app.quit</attribute>
+      </item>
+    </section>
+  </menu>
+
+</interface>
+
+

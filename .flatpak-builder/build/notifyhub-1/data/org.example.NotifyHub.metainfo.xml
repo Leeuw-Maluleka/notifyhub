@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.example.NotifyHub</id>
+  <name>NotifyHub</name>
+  <summary>Review notifications and manage background processes</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer_name>LM Consulting (Pty) Ltd</developer_name>
+  <url type="homepage">https://lmconsulting.co.za</url>
+  <url type="contact">mailto:support@lmconsulting.co.za</url>
+  <description>
+    <p>NotifyHub displays recent desktop notifications and helps you manage background processes. Mute noisy apps, filter by keywords, and snooze notifications for quiet hours.</p>
+  </description>
+  <provides>
+    <id>org.example.NotifyHub.desktop</id>
+  </provides>
+  <releases>
+    <release version="0.1.0"/>
+  </releases>
+</component>
+

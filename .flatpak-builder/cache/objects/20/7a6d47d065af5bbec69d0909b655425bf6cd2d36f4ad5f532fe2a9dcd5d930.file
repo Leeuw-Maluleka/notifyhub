@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.example.NotifyHub" path="/org/example/NotifyHub/">
+    <key name="rules-json" type="s">
+      <default>''</default>
+      <summary>Serialized JSON rules</summary>
+      <description>JSON object containing muted_apps and muted_keywords arrays.</description>
+    </key>
+    <key name="hidden-processes" type="as">
+      <default>[]</default>
+      <summary>Hidden processes</summary>
+      <description>Array of process names to hide in the Processes tab.</description>
+    </key>
+    <key name="snooze-until" type="i">
+      <default>0</default>
+      <summary>Snooze end time (epoch seconds)</summary>
+      <description>When greater than now(), all notifications are muted until this time.</description>
+    </key>
+  </schema>
+</schemalist>
+
+

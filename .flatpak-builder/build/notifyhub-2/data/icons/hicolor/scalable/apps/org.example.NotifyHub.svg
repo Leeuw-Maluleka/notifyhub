@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <style>
+      .symbolic { fill: #4c4f69; }
+    </style>
+  </defs>
+  <rect x="12" y="20" rx="12" ry="12" width="104" height="88" fill="#99c1f1"/>
+  <path class="symbolic" d="M64 34c-12 0-22 10-22 22v10l-8 8v8h60v-8l-8-8V56c0-12-10-22-22-22zm0 62a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/>
+</svg>
+
+

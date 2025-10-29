@@ -1,0 +1,31 @@
+{
+  "id" : "org.example.NotifyHub",
+  "runtime" : "org.gnome.Platform",
+  "runtime-version" : "47",
+  "runtime-commit" : "7d00756d7d5f6397c54f09ac69521991cff9e40a31e6eca6bf61ae9864149380",
+  "sdk" : "org.gnome.Sdk",
+  "sdk-commit" : "fb298c9ea35750b1037f755885076d16ffeed5462b4cee83705b6007474b0307",
+  "command" : "notifyhub",
+  "modules" : [
+    {
+      "name" : "notifyhub",
+      "buildsystem" : "meson",
+      "sources" : [
+        {
+          "path" : ".",
+          "type" : "dir"
+        }
+      ]
+    }
+  ],
+  "finish-args" : [
+    "--device=all",
+    "--share=ipc",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--talk-name=org.freedesktop.Notifications",
+    "--talk-name=org.freedesktop.DBus",
+    "--filesystem=host:ro"
+  ],
+  "source-date-epoch" : 1761733973
+}

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=NotifyHub
+Comment=Manage system notifications and background processes
+Exec=notifyhub
+Icon=org.example.NotifyHub
+Terminal=false
+Type=Application
+Categories=Utility;GTK;
+StartupNotify=true
+Keywords=Notifications;Processes;Background;GNOME;
+X-GNOME-UsesNotifications=true
+
+
