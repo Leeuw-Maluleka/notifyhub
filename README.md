@@ -1,68 +1,88 @@
-# NotifyHub (GNOME 47 / Fedora 42)
+# NotifyHub
 
-NotifyHub is a GNOME/libadwaita application to manage system notifications and background processes.
-It targets GNOME 47 and is packaged for Flatpak.
+A modern GNOME application for managing system notifications and background processes, built with GTK4 and libadwaita.
 
-## Project Structure
+![NotifyHub Screenshot](screenshot.png)
 
-- `src/notifyhub.py`: Main Python application (Adw.Application, D-Bus, psutil)
-- `src/ui/main_window.ui`: GTK Builder UI
-- `data/org.example.NotifyHub.desktop`: Desktop launcher entry
-- `data/org.example.NotifyHub.gschema.xml`: GSettings schema
-- `data/icons/hicolor/scalable/apps/org.example.NotifyHub.svg`: Icon
-- `meson.build`: Build configuration
-- `org.example.NotifyHub.json`: Flatpak manifest
+## Features
 
-## Requirements
+- **Notification Dashboard**: View and search recent notifications (past 24 hours)
+- **Background Process Manager**: Toggle visibility of running processes
+- **Smart Filtering**: Mute notifications by app or keyword
+- **Snooze Support**: One-click quiet hours (30 minutes)
+- **Export/Import**: Save and share your filter rules
+- **Modern UI**: Adaptive design following GNOME Human Interface Guidelines
+- **Accessibility**: Full screen reader support
 
-- Python 3.12+, PyGObject (GTK4), libadwaita, dbus-tools
-- Optional: `pip install --user psutil schedule`
+## Installation
 
-## Run Locally
-
+### From Flathub (Recommended)
 ```bash
+flatpak install flathub org.example.NotifyHub
+```
+
+### From Source
+```bash
+git clone https://github.com/Leeuw-Maluleka/notifyhub.git
+cd notifyhub
 python3 src/notifyhub.py
 ```
 
-Notes:
-- Sets `GSETTINGS_SCHEMA_DIR` to `data/` when running from source.
-- Uses `dbus-monitor` to observe `org.freedesktop.Notifications.Notify` calls (MVP workaround).
-
-## Build and Install with Meson
-
-```bash
-meson setup build
-meson install -C build
-```
-
-If needed:
-```bash
-sudo glib-compile-schemas /usr/share/glib-2.0/schemas
-```
-
-Run: `notifyhub`
-
-## Flatpak Build
-
+### Build Flatpak
 ```bash
 flatpak-builder --user --install --force-clean build-dir org.example.NotifyHub.json
 flatpak run org.example.NotifyHub
 ```
 
-## How It Works
+## Usage
 
-- Notifications: background thread parses `dbus-monitor` output
-- Processes: `psutil` (fallback `/proc`) with visibility toggles
-- Filters: JSON stored in GSettings `rules-json`
+1. **View Notifications**: Switch to the Notifications tab to see recent system notifications
+2. **Search**: Use the search bar to find specific notifications
+3. **Filter by App**: Use the dropdown to filter notifications by application
+4. **Manage Processes**: Switch to the Processes tab to hide/show background processes
+5. **Set Rules**: Go to Preferences to add mute rules for apps or keywords
+6. **Snooze**: Use the 30-minute snooze button for quiet hours
 
-## New Features
+## Requirements
 
-- Row actions: open app, mute app, mute keyword (menu at end of each row)
-- Snooze: one-click 30-minute quiet hours (Preferences → Snooze)
-- Import/Export: save or load rules as JSON (Preferences)
-- About window: LM Consulting (Pty) Ltd details
+- GNOME 47+ (Fedora 42, Ubuntu 24.10+, etc.)
+- Python 3.12+
+- GTK4 and libadwaita
 
-## Future Improvements
+## Development
 
-- Replace `dbus-monitor` with proper D-Bus or portal approach
-- Snooze via `schedule`, per-app advanced controls
+### Project Structure
+- `src/notifyhub.py`: Main application logic
+- `src/ui/main_window.ui`: GTK Builder UI definition
+- `data/`: Desktop files, schemas, and icons
+- `meson.build`: Build configuration
+- `org.example.NotifyHub.json`: Flatpak manifest
+
+### Building
+```bash
+meson setup build
+meson install -C build
+```
+
+## About
+
+Developed by [LM Consulting (Pty) Ltd](https://lmconsulting.co.za)
+
+- **Website**: https://lmconsulting.co.za
+- **Support**: support@lmconsulting.co.za
+- **License**: MIT
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+## Roadmap
+
+- [ ] Replace dbus-monitor with proper D-Bus monitoring
+- [ ] Add more snooze duration options
+- [ ] Per-app advanced settings
+- [ ] Notification history beyond 24 hours
+- [ ] Dark/light theme preferences
